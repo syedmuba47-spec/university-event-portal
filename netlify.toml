@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[dev]
+  command = "npm run dev"
+  targetPort = 5173
+  framework = "#custom"
+
+# The app uses clean URLs for the dashboards; serve the SPA shell for them.
+# (Scoped so /api/* still reaches the Netlify Server.)
+[[redirects]]
+  from = "/admin/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/student/*"
+  to = "/index.html"
+  status = 200
